@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yorko (.yorko)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+    
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+
+       
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+           
+            
+            background-image: url('https://cdn.discordapp.com/attachments/1281022650222772294/1418339563763404910/gif_money.gif?ex=68da4967&is=68d8f7e7&hm=51eccb6d93c14921f2751758f649233bd6b42304097175e78c0877f7a2c6e2d7&'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -100;
+            opacity: 0.7; 
+        }
+        
+       
+        .starfield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -90;
+        }
+
+       
+        .star {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: blink linear infinite;
+        }
+
+       
+        @keyframes blink {
+            0% { opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+       
+        .page-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.5s ease-in-out;
+            padding: 2vh; 
+            box-sizing: border-box; 
+            animation: initialFadeIn 1s ease-out forwards 0.1s;
+        }
+        
+        @keyframes initialFadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+    
+        .discord-tab {
+            width: 90vw; 
+            max-width: 400px; 
+            padding: 4vw 2vw;
+            text-align: center;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.5), 
+                0 0 10px rgba(255, 255, 255, 0.3), 
+                0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        
+       
+        .profile-pic {
+            width: 15vw; 
+            max-width: 100px;
+            height: 15vw;
+            max-height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--glow-color);
+            box-shadow: 0 0 3px rgba(255, 255, 255, 0.5), 0 0 6px rgba(255, 255, 255, 0.2); 
+            object-fit: cover;
+            animation: pulse 2s infinite ease-in-out;
+            margin-bottom: 2vh;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        
+        .username {
+            font-size: clamp(1.5rem, 5vw, 2rem); 
+            font-weight: 700;
+            margin: 0.5rem 0;
+            white-space: nowrap;
+            color: #fff;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        .bio {
+            font-size: clamp(1rem, 4vw, 1.5rem); 
+            color: #ccc;
+            margin-top: 1rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            min-height: 1.5em; 
+        }
+        
+        .bio::after {
+            content: '|';
+            opacity: 1;
+            animation: blink-cursor 1s step-end infinite;
+        }
+
+        @keyframes blink-cursor {
+            50% { opacity: 0; }
+        }
+
+       
+        .socials {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 300px;
+            text-align: left;
+        }
+
+        .socials p {
+            margin: 0;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            color: #aaa;
+            text-shadow: none;
+            word-break: break-word; 
+            
+        }
+
+        .socials strong {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image"></div>
+    <div id="starfield" class="starfield"></div>
+
+    <div id="main-content" class="page-container">
+        <div class="discord-tab">
+            <img class="profile-pic" id="profile-pic" src="https://cdn.discordapp.com/attachments/1412896637147414704/1421952307255443607/28897373eb8e920420f2801491ff4155.jpg?ex=68dae7c8&is=68d99648&hm=adb3932225cd42ce112afd99bb4b7da2a0e9796a566788e8207c94e7ceb04696&" alt="Discord Profile Picture">
+            
+            <h2 class="username" id="username"></h2>
+            <p class="bio" id="bio-text"></p>
+
+            <div class="socials">
+                <p><strong>dc:</strong> @yorko</p>
+                <p><strong>yt:</strong> @oppshighh</p>
+            </div>
+            </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const usernameElement = document.getElementById('username');
+            const bioElement = document.getElementById('bio-text');
+            
+            const usernameText = 'yorko';
+            const bioText = 'cursed in asia';
+            
+            const starfield = document.getElementById('starfield');
+
+            function createStars(count) {
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement('span');
+                    star.className = 'star';
+                    const size = Math.random() * 2 + 1; 
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.opacity = Math.random();
+                    star.style.animationDelay = `${Math.random() * 5}s`;
+                    star.style.animationDuration = `${Math.random() * 3 + 1}s`;
+                    starfield.appendChild(star);
+                }
+            }
+            
+            createStars(200);
+
+           
+            function typeBio(text, i, isTyping, callback) {
+                if (isTyping) {
+                    if (i < text.length) {
+                        bioElement.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(() => typeBio(text, i, true, callback), 100);
+                    } else {
+                        setTimeout(() => typeBio(text, i, false, callback), 2000); 
+                    }
+                } else {
+                    if (bioElement.textContent.length > 0) {
+                        bioElement.textContent = bioElement.textContent.slice(0, -1);
+                        setTimeout(() => typeBio(text, i, false, callback), 50);
+                    } else {
+                        setTimeout(() => typeBio(text, 0, true, callback), 500); 
+                    }
+                }
+            }
+            
+            usernameElement.textContent = usernameText;
+
+            setTimeout(() => {
+                
+                typeBio(bioText, 0, true);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
